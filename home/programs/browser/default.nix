@@ -1,8 +1,8 @@
-{pkgs, ...}: {
+{pkgs, pkgs-unstable, ...}: {
   # home.packages = with pkgs; [floorp firefox];
   programs.chromium = {
     enable = true;
-    package = pkgs.brave;
+    package = pkgs-unstable.brave;
     extensions = [
       # { id = "cjpalhdlnbpafiamejdnhcphjbkeiagm"; } # ublock origin
     ];

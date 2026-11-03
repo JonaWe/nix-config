@@ -12,7 +12,7 @@
     steam = {
       enable = true;
       localNetworkGameTransfers.openFirewall = true;
-      gamescopeSession.enable = true;
+      # gamescopeSession.enable = true;
     };
   };
 }

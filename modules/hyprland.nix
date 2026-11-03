@@ -26,6 +26,7 @@
     withUWSM = true;
     xwayland.enable = true;
   };
+  security.wrappers.Hyprland.enable = false;
 
   programs.hyprlock.enable = true;
   services.hypridle.enable = true;
@@ -37,6 +38,9 @@
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
   services.gnome.gnome-keyring.enable = true;
+  environment.etc."xdg/uwsm/env".text = ''
+    export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/gcr/ssh"
+  '';
 
   security.polkit.enable = true;
   programs.uwsm.enable = true;

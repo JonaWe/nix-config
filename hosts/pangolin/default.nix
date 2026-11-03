@@ -137,6 +137,7 @@
   environment.systemPackages = with pkgs; [
     jdk25
     kicad
+    freecad
     bambu-studio
     orca-slicer
     cifs-utils

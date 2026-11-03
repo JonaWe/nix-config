@@ -1,6 +1,7 @@
 {
   config,
   pkgs,
+  pkgs-unstable,
   lib,
   ...
 }: {
@@ -14,7 +15,7 @@
   ];
 
   home.packages = with pkgs; [
-    signal-desktop
+    pkgs-unstable.signal-desktop
     element-desktop
     telegram-desktop
     thunderbird
