@@ -3,7 +3,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixpkgs-unstable";
-    nixpkgs-headscale.url = "github:nixos/nixpkgs/b51242d7d43689db2f3be91bd05d5b24fbb469c4";
+    nixpkgs-headscale.url = "github:nixos/nixpkgs/a349d4b3ce421fa2a68b233bf13609665ebf0884";
     nixpkgs-authentik.url = "github:nixos/nixpkgs/3aadb7ca9eac2891d52a9dec199d9580a6e2bf44";
     home-manager = {
       url = "github:nix-community/home-manager/release-26.05";
