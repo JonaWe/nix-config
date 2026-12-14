@@ -14,6 +14,14 @@
   # Bootloader.
   boot.loader.grub.enable = true;
   boot.loader.grub.device = "/dev/sda";
+  boot.loader.grub.configurationLimit = 5;
+
+  nix.gc.options = "--delete-older-than 14d";
+  nix.settings = {
+    auto-optimise-store = true;
+    min-free = 1024 * 1024 * 1024;
+    max-free = 3 * 1024 * 1024 * 1024;
+  };
 
   myconf.disk = {
     enable = true;
