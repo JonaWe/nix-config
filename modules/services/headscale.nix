@@ -2,10 +2,11 @@
   config,
   lib,
   pkgs,
-  pkgs-unstable,
+  inputs,
   ...
 }: let
   cfg = config.myconf.services.headscale;
+  headscale = inputs.nixpkgs-headscale.legacyPackages.${pkgs.stdenv.hostPlatform.system}.headscale;
 in {
   options.myconf.services.headscale = {
     enable = lib.mkEnableOption "Enable headscale service";
@@ -31,7 +32,7 @@ in {
       enable = true;
       port = cfg.port;
       address = "127.0.0.1";
-      package = pkgs-unstable.headscale;
+      package = headscale;
       settings = {
         server_url = "https://headscale.pinkorca.de";
         logtail.enabled = false;
@@ -139,7 +140,7 @@ in {
       };
     };
 
-    environment.systemPackages = [pkgs-unstable.headscale];
+    environment.systemPackages = [headscale];
 
     sops.secrets."porkbun/api-key" = {};
     sops.secrets."porkbun/secret-api-key" = {};
